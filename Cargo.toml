@@ -1,0 +1,24 @@
+[package]
+name = "bevy_garden"
+version = "0.1.0"
+edition = "2024"
+description = "Gardening on a bevy_anime_terrain: dig beds, sow, water, watch it grow, harvest."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/famished-games/bevy_garden"
+readme = "README.md"
+keywords = ["bevy", "gamedev", "gardening", "farming"]
+categories = ["game-development"]
+# Not on crates.io, nor is the terrain.
+publish = false
+
+[dependencies]
+# The system fonts: the one built in has no accents.
+bevy = { version = "0.20.1", features = ["system_font_discovery"] }
+# A game that has it in a folder must say it is the same one: see `[patch]` in the README.
+bevy_anime_terrain = { git = "https://github.com/famished-games/bevy_anime_terrain" }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
