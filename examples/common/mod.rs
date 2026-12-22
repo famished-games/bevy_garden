@@ -1,7 +1,7 @@
 //! What the examples share: the look of the meadow, its light, its bushes and its pines, and
 //! how pictures are taken without any window.
 
-use std::{env, time::Duration};
+use std::{env, fs, path::Path, time::Duration};
 
 use bevy::{
     app::ScheduleRunnerPlugin,
@@ -194,8 +194,11 @@ pub fn sun() -> impl Bundle {
 pub struct Picture(Handle<Image>);
 
 impl Picture {
-    /// Saves what is drawn in this frame.
+    /// Saves what is drawn in this frame, in a folder which may not exist yet.
     pub fn save<'a>(&self, commands: &'a mut Commands, path: String) -> EntityCommands<'a> {
+        if let Some(folder) = Path::new(&path).parent() {
+            fs::create_dir_all(folder).expect("the folder of the pictures cannot be made");
+        }
         let mut picture = commands.spawn(Screenshot::image(self.0.clone()));
         picture.observe(save_to_disk(path));
         picture

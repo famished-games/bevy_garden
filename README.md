@@ -175,7 +175,8 @@ décrites en haut de `examples/garden.rs` et de `examples/nursery.rs` :
 
 ```sh
 SHOT=potager.png VIEW="-3.6 1.5 -3.6 0.2 0.8 -0.6" cargo run --release --example garden
-FILM=dossier SIZE=1200x675 cargo run --release --example garden
+FILM=dossier SIZE=1200x675 VIEW="-5.7 2.9 0.3 0.8 0.62 -0.45" cargo run --release --example garden
+ffmpeg -framerate 20 -i dossier/%04d.png -vf scale=960:-1 -c:v libwebp_anim -quality 55 -loop 0 film.webp
 ```
 
 ## Licence
