@@ -114,6 +114,9 @@ fn setup(mut commands: Commands) {
 }
 ```
 
+Sous Linux, il faut `libfontconfig-dev` en plus des
+[bibliothèques de Bevy](https://github.com/bevyengine/bevy/blob/main/docs/linux_dependencies.md).
+
 Un jeu peut aussi jardiner lui-même, et savoir ce qui se passe :
 
 | | |
